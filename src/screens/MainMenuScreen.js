@@ -1,1 +1,38 @@
-export class MainMenuScreen{constructor({config,state,onEnter,onComingSoon}){Object.assign(this,{config,state,onEnter,onComingSoon})}mount(root){const n=x=>Number(x||0).toLocaleString('fa-IR');root.innerHTML=`<section class="menu-screen"><div class="menu-backdrop"></div><header class="menu-top"><a class="brand" href="#" aria-label="رد لاین"><span class="brand-icon">R</span><span><b>REDLINE</b><small>رد لاین · بازی، مسابقه، سرعت</small></span></a><div class="wallet"><span>◉ ${n(this.state.data.coins)} <small>سکه</small></span><span>✦ ${n(this.state.data.score)} <small>امتیاز</small></span><button class="profile" aria-label="پروفایل">ر</button></div></header><div class="menu-content"><div class="menu-copy"><div class="season-tag"><i></i> فصل اول · خیابان‌های تهران</div><p class="kicker">شهر بیدار است. جاده صدایت می‌زند.</p><h1>رد <em>لاین</em></h1><p class="intro">فرمان را بگیر، خط قرمز را دنبال کن.<br>مسابقهٔ بعدی همین‌جاست.</p><div class="menu-actions"><button class="enter-city" data-action="city"><span>ورود به شهر</span><b>←</b></button><button class="locked" data-action="upgrade"><span>ارتقای ماشین</span><small>به‌زودی</small></button><button class="locked" data-action="shop"><span>فروشگاه ماشین</span><small>به‌زودی</small></button></div></div><aside class="reward-panel"><div class="panel-top"><span class="tiny-label">پاداش روزانه</span><span class="live-dot">● روز ۱</span></div><div class="reward-icon">✦</div><h2>هدیهٔ راننده</h2><p>هر روز به جاده برگرد و جایزه‌ات را بگیر.</p><button data-action="reward">دریافت پاداش <b>+۵۰ ◉</b></button><small class="reward-feedback" aria-live="polite"></small></aside></div><footer class="menu-footer"><div class="garage"><span class="car-swatch"></span><span><small>خودروی فعال</small><b>بودیا S1</b></span><span class="car-stat">سرعت <b>۳۳۰</b></span><span class="car-stat">شتاب <b>۲۲۵</b></span><span class="garage-arrow">‹</span></div><div class="footer-links"><span>REDLINE <i>·</i> TEHRAN</span><button data-action="reset">تنظیمات پیشرفت</button></div></footer></section>`;root.querySelector('[data-action=city]').onclick=this.onEnter;root.querySelector('[data-action=upgrade]').onclick=()=>this.onComingSoon('ارتقای ماشین');root.querySelector('[data-action=shop]').onclick=()=>this.onComingSoon('فروشگاه ماشین');root.querySelector('[data-action=reward]').onclick=e=>{const key='redline-daily-'+new Date().toLocaleDateString('en-CA');if(localStorage.getItem(key)){root.querySelector('.reward-feedback').textContent='پاداش امروز دریافت شده';return}localStorage.setItem(key,'1');this.state.award(50,100);e.currentTarget.disabled=true;e.currentTarget.textContent='دریافت شد ✓';root.querySelector('.reward-feedback').textContent='۵۰ سکه و ۱۰۰ امتیاز به حسابت اضافه شد';root.querySelector('.wallet').children[0].innerHTML=`◉ ${n(this.state.data.coins)} <small>سکه</small>`;root.querySelector('.wallet').children[1].innerHTML=`✦ ${n(this.state.data.score)} <small>امتیاز</small>`};const key='redline-daily-'+new Date().toLocaleDateString('en-CA');if(localStorage.getItem(key)){root.querySelector('[data-action=reward]').disabled=true;root.querySelector('[data-action=reward]').textContent='دریافت شد ✓'}root.querySelector('[data-action=reset]').onclick=()=>{if(confirm('پیشرفت بازی پاک شود؟')){this.state.reset('bodia-s1');location.reload()}}}}
+export class MainMenuScreen {
+  constructor({ config, state, onEnter, onComingSoon }) {
+    Object.assign(this, { config, state, onEnter, onComingSoon });
+  }
+
+  mount(root) {
+    const format = value => Number(value || 0).toLocaleString('fa-IR');
+    const carName = ({ 'bodia-s1': 'بودیا S1', 'doran-gt': 'دوران GT', 'arya-r': 'آریا R' })[this.state.data.carId] || 'بودیا S1';
+    const city = this.config.city;
+    root.innerHTML = `<section class="menu-screen">
+      <div class="menu-backdrop"></div>
+      <header class="menu-top">
+        <a class="brand" href="#" aria-label="رد لاین"><span class="brand-icon">R</span><span><b>REDLINE</b><small>${city.name} - ${city.mode}</small></span></a>
+        <div class="wallet"><span>◉ <b data-coins>${format(this.state.data.coins)}</b> <small>سکه</small></span><span>✦ <b data-score>${format(this.state.data.score)}</b> <small>امتیاز</small></span><button class="profile" aria-label="پروفایل">ر</button></div>
+      </header>
+      <div class="menu-content">
+        <section class="hero-car" aria-label="خودروی انتخاب‌شده ${carName}">
+          <div class="garage-sun"></div><div class="track-line"></div>
+          <div class="showcase-car"><div class="car-shadow"></div><div class="car-body"><i class="car-window"></i><i class="car-hood"></i><i class="car-light"></i><i class="car-wheel wheel-front"></i><i class="car-wheel wheel-back"></i></div></div>
+          <div class="car-caption"><span>خودروی انتخاب‌شده</span><b>${carName}</b><small>سرعت <strong>۳۳۰</strong>　 شتاب <strong>۲۲۵</strong></small></div>
+        </section>
+      </div>
+      <nav class="menu-actions" aria-label="گزینه‌های بازی">
+        <button class="menu-card" data-action="shop" disabled><span class="menu-card-icon">▧</span><b>فروشگاه ماشین</b><small>قفل</small></button>
+        <button class="menu-card" data-action="upgrade" disabled><span class="menu-card-icon">⚙</span><b>ارتقای ماشین</b><small>قفل</small></button>
+        <button class="menu-card city-card" data-action="city"><span class="menu-card-icon">➜</span><b>ورود به شهر</b><small>رانندگی آزاد و مسابقه</small></button>
+      </nav>
+      <footer class="menu-footer"><div class="footer-links"><span>OPEN WORLD - ISFAHAN</span><button data-action="reset">تنظیمات پیشرفت</button></div></footer>
+    </section>`;
+    root.querySelector('[data-action=city]').onclick = () => this.config.features.enterCity && this.onEnter();
+    for (const [action, title] of [['upgrade', 'ارتقای ماشین'], ['shop', 'فروشگاه ماشین']]) {
+      root.querySelector(`[data-action=${action}]`).onclick = () => this.onComingSoon(title);
+    }
+    root.querySelector('[data-action=reset]').onclick = () => {
+      if (confirm('پیشرفت بازی پاک شود؟')) { this.state.reset('bodia-s1'); location.reload(); }
+    };
+  }
+}
