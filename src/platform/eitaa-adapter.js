@@ -1,2 +1,2 @@
-// جایگاه اتصال آینده به SDK ایتا؛ نبود SDK بی‌خطا است.
-export class EitaaAdapter{constructor(){this.sdk=globalThis.Eitaa||globalThis.eitaa||null}get available(){return Boolean(this.sdk)}async init(){return{available:this.available,sdk:this.sdk}}async authenticate(){return{authenticated:false,reason:'sdk-not-configured'}}async saveCloud(_payload){return{saved:false,reason:'worker-not-configured'}}}
+// Safe detection only. Eitaa InitData authenticity must be validated by a trusted server.
+export function detectEitaa(){try{const w=globalThis;return{available:!!w.Eitaa,bridge:w.Eitaa||null,initData:null,validated:false}}catch{return{available:false,bridge:null,initData:null,validated:false}}}export function requestEitaaInitData(){const bridge=detectEitaa().bridge;return bridge?.WebApp?.initData||null}

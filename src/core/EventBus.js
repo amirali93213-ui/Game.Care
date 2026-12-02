@@ -1,2 +1,1 @@
-// گذرگاه رویداد مستقل برای ارتباط کم‌وابستگی.
-export class EventBus{constructor(){this.listeners=new Map()}on(name,fn){if(!this.listeners.has(name))this.listeners.set(name,new Set());this.listeners.get(name).add(fn);return()=>this.off(name,fn)}off(name,fn){this.listeners.get(name)?.delete(fn)}emit(name,payload){for(const fn of this.listeners.get(name)||[])fn(payload)}clear(){this.listeners.clear()}}
+export class EventBus{#map=new Map();on(type,fn){if(!this.#map.has(type))this.#map.set(type,new Set());this.#map.get(type).add(fn);return()=>this.#map.get(type)?.delete(fn)}emit(type,payload){for(const fn of [...(this.#map.get(type)||[])]){try{fn(payload)}catch(e){console.error(`Event ${type}`,e)}}}clear(){this.#map.clear()}}

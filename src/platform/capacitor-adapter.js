@@ -1,2 +1,2 @@
-// جایگاه اتصال آینده به Capacitor با fallback وب.
-export class CapacitorAdapter{constructor(){this.capacitor=globalThis.Capacitor||null}get available(){return Boolean(this.capacitor?.isNativePlatform?.())}async init(){return{available:this.available,capacitor:this.capacitor}}async haptic(){try{await this.capacitor?.Plugins?.Haptics?.impact?.({style:'Light'})}catch{}}}
+// Optional capability detection; intentionally no external native imports.
+export function detectCapacitor(){try{const c=globalThis.Capacitor;return{available:!!c,isNative:!!c?.isNativePlatform?.(),platform:c?.getPlatform?.()||'web'}}catch{return{available:false,isNative:false,platform:'web'}}}

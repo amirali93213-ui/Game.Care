@@ -1,2 +1,1 @@
-// مسیریاب تک‌صفحه‌ای با پاک‌سازی صفحهٔ قبلی.
-export class Router{constructor(mount){this.mount=mount;this.current=null}navigate(screen,params={}){this.current?.destroy?.();this.current=screen;this.mount.replaceChildren();screen.mount(this.mount,params)}}
+export class Router{constructor(root,state){this.root=root;this.state=state;this.routes=new Map();this.current=null;this.token=0}register(name,factory){this.routes.set(name,factory)}async go(name){const factory=this.routes.get(name);if(!factory)return;const token=++this.token;this.current?.destroy?.();this.current=null;this.root.replaceChildren();const screen=new factory({root:this.root,state:this.state,navigate:n=>this.go(n)});this.current=screen;await screen.mount();if(token!==this.token)screen.destroy?.()}}

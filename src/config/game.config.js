@@ -1,0 +1,1 @@
+export const CONFIG=Object.freeze({storageKey:'redline.game.v1',version:1,garageModel:'assets/models/garage.glb',carModels:Object.freeze({pride:'assets/models/cars/pride.glb'}),defaultCar:'pride',initialCoins:1200,doorWidthRatio:0.78});
